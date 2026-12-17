@@ -1,148 +1,73 @@
 # ThinkWork — Cahier des charges
 
-**Version :** 1.0 — **Statut :** première rédaction à valider
+**Version : 1.1 — MVP**
 
-## 1. Contexte du projet
-
-Le projet ThinkWork consiste à concevoir et développer une plateforme web gratuite destinée à aider les collégiens et lycéens dans leur travail scolaire. Le site rassemble des cours, des exercices, des quiz et des ressources complémentaires en mathématiques et en informatique.
-
-Le projet permet également de mettre en pratique les compétences de conception, de développement web, de gestion de base de données, de tests et de déploiement.
+## 1. Contexte
+ThinkWork est une plateforme web gratuite d'aide aux révisions. La première version se concentre exclusivement sur les mathématiques pour les élèves de Première et de Terminale. Le site est conçu en mobile-first : smartphone prioritaire pour le design, la navigation et les interactions, puis adaptation aux tablettes et ordinateurs.
 
 ## 2. Objectifs
+- Proposer des cours de mathématiques pour Première et Terminale.
+- Permettre de s'entraîner avec des exercices et quiz.
+- Afficher des corrections détaillées et pédagogiques.
+- Retrouver facilement les chapitres et contenus.
+- Afficher une progression enregistrée localement, sans compte.
+- Offrir une expérience simple et confortable sur smartphone.
 
-- Créer un site web fonctionnel, clair et facile à utiliser.
-- Donner accès à des contenus de mathématiques et d'informatique.
-- Couvrir les niveaux de la 6e à la Terminale.
-- Proposer des cours illustrés, des exercices pratiques et des QCM.
-- Calculer automatiquement les scores et afficher des corrections expliquées.
-- Permettre une recherche par matière, niveau et difficulté.
-- Proposer des ressources complémentaires.
-- Conserver une progression locale sans compte.
-- Apprendre et appliquer HTML/CSS/JavaScript via React, ainsi que les outils de développement imposés.
-
-## 3. Utilisateurs et accès
-
-Les utilisateurs sont les collégiens et lycéens. L'accès est libre, sans inscription ni connexion.
-
-Les résultats et la progression sont enregistrés uniquement dans le navigateur de l'utilisateur. Ils ne sont pas synchronisés entre plusieurs appareils.
+## 3. Public et accès
+Public : élèves de Première et Terminale. Accès libre, sans inscription ni connexion. Les résultats restent dans le navigateur et ne sont pas synchronisés entre appareils.
 
 ## 4. Périmètre fonctionnel
+Accueil, choix du niveau, chapitres de mathématiques, cours avec méthodes et formules, exercices à réponse saisie, quiz/QCM, corrections avec score et explications, recherche simple, ressources associées et progression locale.
 
-Le site doit inclure :
-- une page d'accueil ;
-- une rubrique Mathématiques ;
-- une rubrique Informatique ;
-- un choix de niveau de la 6e à la Terminale ;
-- des pages de cours avec définitions, explications, exemples et illustrations ;
-- des exercices à réponses saisies ;
-- des quiz et QCM ;
-- une correction détaillée après validation ;
-- un score et un pourcentage de réussite ;
-- une recherche avec filtres matière, niveau, difficulté et type de ressource ;
-- une rubrique ressources avec vidéos, PDF, tutoriels et méthodes ;
-- un espace de progression locale sans compte.
+## 5. Hors périmètre
+Autres matières, collège et Seconde, comptes, espace professeur avancé, classement public, réseau social, synchronisation multi-appareils et correction automatique de réponses libres complexes. Ces éléments pourront être étudiés après le MVP.
 
-## 5. Contraintes techniques
+## 6. Contraintes techniques
+Stack imposée : Vite.js, React.js, Tailwind CSS, Node.js, Supabase PostgreSQL, Netlify et GitHub. Le backend Node.js sera exécuté via Netlify Functions lorsque des opérations serveur seront nécessaires.
 
-La stack est imposée :
+## 7. Contraintes UX et design
+- Mobile-first obligatoire.
+- Couleurs claires, bleu et blanc.
+- Style moderne, scolaire et épuré.
+- Navigation courte et simple sur téléphone.
+- Boutons et zones tactiles confortables.
+- Formules lisibles sur petit écran.
+- Pas de débordement horizontal du contenu courant.
+- Adaptation aux écrans plus larges.
+- Accessibilité de base : contraste, focus clavier, libellés et alternatives textuelles.
 
-- **Vite.js** pour l'outillage du projet.
-- **React.js** pour l'interface.
-- **Tailwind CSS** pour le style.
-- **Node.js** pour le backend, exécuté via les fonctions Netlify si des endpoints serveur sont nécessaires.
-- **Supabase** pour la base de données PostgreSQL.
-- **Netlify** pour l'hébergement et le déploiement.
-- **GitHub** pour le dépôt du code et des documents.
+## 8. Sécurité et confidentialité
+Aucun compte élève. Ne collecter aucune donnée personnelle inutile. Progression locale avec possibilité d'effacement. Protéger Supabase avec RLS. Ne jamais exposer de clé secrète ou service_role dans le navigateur ou GitHub. Autoriser publiquement uniquement la lecture des contenus publiés. Vérifier les droits d'utilisation des ressources.
 
-Le site doit être responsive et compatible avec les navigateurs récents.
+## 9. Livrables
+Documentation : les quatre fichiers Markdown déjà présents dans le dépôt. Application React/Vite configurée, interface mobile-first, base Supabase adaptée, exercices et quiz, tests et déploiement Netlify.
 
-## 6. Contraintes de sécurité et de confidentialité
+## 10. Plan prévisionnel
+1. Valider les quatre documents et le périmètre MVP.
+2. Définir l'architecture et initialiser Vite/React/Tailwind.
+3. Construire les fondations responsive et la navigation mobile.
+4. Créer l'accueil et le choix du niveau.
+5. Créer les pages chapitres et cours avec rendu des formules.
+6. Ajouter exercices, quiz et corrections.
+7. Ajouter recherche et progression locale.
+8. Configurer Supabase et les fonctions serveur nécessaires.
+9. Tester sur mobile, tablette et ordinateur.
+10. Déployer sur Netlify.
 
-- Aucun compte élève n'est nécessaire.
-- Ne collecter aucune donnée personnelle inutile.
-- La progression reste dans le stockage local du navigateur.
-- Prévoir une action pour effacer cette progression.
-- Protéger les tables Supabase avec des règles RLS.
-- Ne jamais exposer de clé secrète ou de clé `service_role` dans le front-end ou dans GitHub.
-- N'autoriser publiquement que la lecture des contenus publiés.
-- Vérifier les droits d'utilisation des textes, images, vidéos et documents.
+Chaque étape doit être vérifiée avant de passer à la suivante.
 
-## 7. Identité visuelle
+## 11. Critères de réussite
+Première et Terminale sont les seuls niveaux proposés ; seuls les contenus de mathématiques sont présents ; les élèves accèdent sans compte ; cours et formules sont lisibles sur smartphone ; exercices, quiz et corrections fonctionnent ; progression locale conservée et effaçable ; navigation adaptée aux écrans mobiles et larges ; déploiement Netlify fonctionnel.
 
-Le design retenu est moderne, scolaire et clair :
-- dominante bleu clair et blanc ;
-- fond lumineux ;
-- texte foncé et lisible ;
-- cartes à coins arrondis ;
-- boutons bleus ;
-- interface épurée et responsive.
-
-Le détail du système graphique est décrit dans `design-system.md`.
-
-## 8. Livrables attendus
-
-### Phase de préparation
-1. `specifications-fonctionnelles.md`
-2. `specifications-techniques.md`
-3. `design-system.md`
-4. `cahier-des-charges.md`
-
-Les quatre fichiers sont au format Markdown et doivent être placés dans le dépôt GitHub.
-
-### Phase de réalisation
-- Dépôt GitHub structuré.
-- Application React/Vite configurée.
-- Connexion à Supabase et schéma de base de données.
-- Pages et fonctionnalités développées progressivement.
-- Tests fonctionnels et techniques.
-- Site déployé sur Netlify.
-
-## 9. Organisation prévisionnelle du développement
-
-L'ordre détaillé sera défini dans un plan de développement validé avant le codage. L'ordre proposé est :
-
-1. Préparer le dépôt GitHub et l'environnement de développement.
-2. Installer et configurer Vite, React et Tailwind CSS.
-3. Créer l'architecture des dossiers et la navigation.
-4. Réaliser les composants communs et la page d'accueil.
-5. Développer les pages matières et niveaux.
-6. Développer l'affichage des cours et ressources.
-7. Développer les exercices et leur correction.
-8. Développer les quiz, scores et explications.
-9. Développer la recherche et les filtres.
-10. Développer la progression locale.
-11. Configurer Supabase et les fonctions Node.js nécessaires.
-12. Tester, corriger et déployer sur Netlify.
-
-Chaque étape doit être testée avant de passer à la suivante.
-
-## 10. Tests et critères de réussite
-
-Le projet sera considéré comme fonctionnel lorsque :
-- les pages principales sont accessibles ;
-- les matières et niveaux sont correctement sélectionnables ;
-- les cours et ressources s'affichent correctement ;
-- les QCM calculent le bon score ;
-- les exercices affichent une correction adaptée ;
-- les explications de correction sont visibles ;
-- les filtres donnent des résultats cohérents ;
-- la progression est conservée après rechargement sur le même navigateur ;
-- la progression peut être effacée ;
-- l'affichage est utilisable sur mobile et ordinateur ;
-- le build de production fonctionne ;
-- le site est accessible via son hébergement Netlify.
-
-## 11. Risques et points de vigilance
-
-| Risque | Mesure prévue |
+## 12. Risques
+| Risque | Mesure |
 |---|---|
-| Trop de contenus à produire pour sept niveaux | Organiser les contenus par matière, niveau et chapitre ; vérifier leur couverture progressivement |
-| Réponses libres difficiles à corriger automatiquement | Commencer par des formats dont la correction est déterministe |
-| Progression perdue en changeant d'appareil | Informer clairement que la sauvegarde est locale et sans synchronisation |
-| Mauvaise configuration de la base | Définir et tester les politiques RLS avant publication |
-| Site difficile à utiliser sur téléphone | Tester chaque page en responsive |
-| Ressources externes indisponibles | Vérifier les liens et proposer une alternative lorsque possible |
+| Trop de chapitres à produire | Publier progressivement et indiquer les contenus disponibles |
+| Formules difficiles à lire | Tester le rendu sur petits écrans |
+| Correction automatique complexe | Commencer par des réponses faciles à vérifier |
+| Progression perdue sur un autre appareil | Expliquer l'absence de synchronisation |
+| Interface mobile encombrée | Une action principale par écran et tests smartphone |
+| Mauvaise configuration de la base | Tester RLS avant publication |
 
-## 12. Validation
-
-Ce cahier des charges constitue la base de référence du projet. Les quatre documents doivent être relus et validés avant le début du développement. Toute évolution importante du périmètre doit être discutée et ajoutée aux documents avant sa réalisation.
+## 13. Validation
+Cette version 1.1 remplace le périmètre initial plus large : **mathématiques uniquement, Première et Terminale, conception mobile-first**. La documentation doit être relue et validée avant le début du développement.
